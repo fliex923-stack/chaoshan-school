@@ -1,0 +1,20 @@
+{
+  "name": "shantou-jinzhong",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "commonjs",
+  "private": true,
+  "description": "汕头市金山中学 · 山海金中",
+  "scripts": {
+    "build": "node build.cjs",
+    "mesh": "node build.cjs --mesh",
+    "film": "node film.cjs --film",
+    "portrait": "node film.cjs --film --portrait"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

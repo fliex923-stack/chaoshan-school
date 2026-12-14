@@ -1,0 +1,14 @@
+{
+  "name": "chaoshan-school",
+  "description": "潮汕校园漫游 · 潮州金中、汕头金中与潮州金实",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.cjs",
+    "mesh": "node build.cjs --mesh",
+    "test": "node build.cjs && node check.cjs"
+  },
+  "devDependencies": { "playwright": "1.62.1" }
+}

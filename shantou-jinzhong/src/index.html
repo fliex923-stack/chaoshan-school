@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13292d">
+<title>山海金中 · 汕头市金山中学</title>
+<style>
+@font-face{font-family:Brush;src:url(data:font/woff;base64,/*WENKAI*/) format('woff');font-display:swap}
+:root{--cream:#fff8e9;--sun:#f4cf8c;--ink:#162d30;--glass:#0b2025cc;--pad:clamp(21px,4.5vw,92px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;overflow:hidden;background:#0c2229;color:var(--cream);user-select:none}
+button,a{color:inherit;background:none;font:inherit;padding:0;border:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;gap:9px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button{transition:background-color .2s,color .2s,transform .2s}button:active{transform:translateY(1px)}
+button:hover{color:var(--sun)}
+button[aria-pressed=true]{color:var(--sun)}
+[hidden]{display:none!important}
+#world,#shade,#start,#load,#black{position:fixed;inset:0;width:100%;height:100%}
+#world{touch-action:none;cursor:grab;outline:0}#world:active{cursor:grabbing}
+#shade{pointer-events:none;background:linear-gradient(180deg,#071920a6 0,transparent 19%,transparent 68%,#0719208f);transition:opacity .4s}
+#start{background:linear-gradient(90deg,#041c25cc,#0d20294d 48%,transparent 84%),linear-gradient(0deg,#101e2738,transparent 63%);display:flex;align-items:center;padding-left:7.4vw;pointer-events:none}
+#start section{pointer-events:auto;animation:reveal 1.3s both;max-width:90vw;margin-top:1.4vh}
+@keyframes reveal{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:none}}
+header{position:fixed;top:max(env(safe-area-inset-top),clamp(18px,3.9vh,55px));left:var(--pad);right:var(--pad);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header>*{pointer-events:auto}
+#brand{gap:12px;font:22px Brush,serif;letter-spacing:2px;text-shadow:0 1px 5px #06192255}
+#brand svg{width:43px;height:43px;color:var(--sun)}
+#tools{display:flex;align-items:center;gap:7px}
+#tools button,#show{width:42px;height:42px;background:#091d2447;border:1px solid #ffffff38;backdrop-filter:blur(12px);border-radius:50%}
+#tools button:hover{background:#09252bd6}
+#tools #light{width:auto;border-radius:28px;padding:0 16px;letter-spacing:1px;font-size:14px}
+#tools #light svg{height:18px;width:18px}
+.era{color:var(--sun);font:18px Georgia,serif;letter-spacing:4px;display:flex;align-items:center;gap:17px}
+.era span{height:1px;width:67px;background:var(--sun)}
+h1{font:400 clamp(75px,8.5vw,158px)/1.25 Brush,serif;margin:11px 0 6px -.048em;text-shadow:0 2px 23px #1119;letter-spacing:.047em}
+#start p{font:clamp(17px,1.46vw,25px) Brush,serif;letter-spacing:.16em;margin:0 0 42px 2px;text-shadow:0 2px 7px #06182a}
+.actions{display:flex;align-items:center;gap:30px}
+#enter{padding:0 23px;height:53px;border-radius:3px;background:var(--cream);color:var(--ink);font-size:16px;font-weight:600;letter-spacing:2px;gap:23px}
+#enter:hover{background:var(--sun);transform:translateY(-2px)}
+#auto{gap:11px;font-size:16px;text-shadow:0 1px 6px #0007}
+#auto svg{width:35px;height:35px;stroke-width:1.14}
+#auto small{font:13px Georgia,serif;opacity:.86}
+.fineprint{position:fixed;bottom:5vh;left:var(--pad);font-size:12px;letter-spacing:.16em;color:#fffaeecc;display:flex;align-items:center;gap:12px}
+.fineprint i{width:25px;height:1px;background:currentColor}
+#hud{position:fixed;left:0;right:0;bottom:max(4vh,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none}
+#hud>*{pointer-events:auto}
+#nav{display:flex;gap:1px;padding:6px;background:var(--glass);backdrop-filter:blur(10px);border-radius:9px;border:1px solid #ffffff2b}
+#nav button{padding:10px 17px;font-size:14px;border-radius:5px}
+#nav button:hover{background:#fbf8e715}
+#guide{pointer-events:none;color:white;font-size:13px;letter-spacing:.05em;text-shadow:0 1px 5px #000b;background:#0c21266b;padding:5px 15px;border-radius:4px;transition:opacity .55s}
+#station{position:fixed;bottom:5vh;left:var(--pad);font:28px Brush;pointer-events:none;text-shadow:0 1px 6px #000a}
+#station small{display:block;font:12px Georgia;letter-spacing:2px;color:var(--sun);margin-bottom:5px}
+#tourbar{display:flex;gap:15px;align-items:center;position:fixed;bottom:5vh;right:var(--pad);padding:10px 16px;border-radius:8px;backdrop-filter:blur(10px);background:var(--glass)}
+#tourbar button{height:30px;min-width:26px;font-size:14px}
+#tourbar input{width:min(22vw,368px);height:4px;accent-color:var(--sun);cursor:pointer}
+#clock{font:13px Georgia,serif;font-variant-numeric:tabular-nums}
+#caption{position:fixed;left:6vw;bottom:13vh;pointer-events:none;font:clamp(34px,4.1vw,80px) Brush;text-shadow:0 3px 13px #152526b8}
+#caption small{font:14px Georgia;letter-spacing:.16em;color:var(--sun);display:block;margin-bottom:12px}
+#black{pointer-events:none;background:#08191c;opacity:0;transition:opacity .28s ease}
+dialog{padding:28px 31px 29px;background:#12292ff7;backdrop-filter:blur(12px);border:1px solid #fffee32e;color:inherit;border-radius:12px;max-width:94vw;max-height:92dvh;width:530px;box-shadow:0 12px 60px #09101955}
+dialog::backdrop{background:#06172180}
+dialog h2{margin:0 0 18px;font:30px Brush;letter-spacing:.075em}
+.close{position:absolute;right:21px;top:23px;width:38px;height:38px;border-radius:50%;background:#ffffff12}
+#map{width:870px}
+#maplayout{display:grid;grid-template-columns:1.36fr 1fr;gap:23px;align-items:center}
+#diagram{width:100%;height:auto;border-radius:3px;display:block;cursor:pointer}
+#places{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#places button{justify-content:flex-start;padding:12px 6px;border-bottom:1px solid #ffffff21;font-size:14px}
+#places button:hover{background:#ebc77d22}
+#places small{font:12px Georgia,serif;color:var(--sun)}
+#help dl{display:grid;grid-template-columns:auto 1fr;gap:12px 26px;font-size:14px}
+dt{color:var(--sun)}dd{margin:0}
+dialog p{margin:18px 0 0;color:#e4e8ddaf;font-size:13px}#help a{margin-top:16px;color:var(--sun);border-bottom:1px solid}
+#show{position:fixed;bottom:16px;right:16px;opacity:.47}
+#show:hover{opacity:1}
+#joystick,#lift{display:none;touch-action:none;position:fixed}
+#load{display:grid;place-content:center;text-align:center;background:#0c2026;z-index:8;font-size:14px;letter-spacing:.12em}
+#load b{font:38px Brush;color:var(--sun);margin:20px}
+#load a{border-bottom:1px solid var(--sun);color:var(--sun)}
+@media(max-width:1020px){#station{bottom:auto;top:calc(5vh + 56px);font-size:22px}#station small{display:none}}
+@media(pointer:coarse){
+ #joystick{display:block;bottom:21%;left:6vw;border:1px solid #fff8;background:#172c3140;width:112px;height:112px;border-radius:50%}
+ #stick{width:44px;height:44px;position:absolute;left:33px;top:33px;background:#fff9e7c9;border-radius:50%}
+ #lift{display:flex;flex-direction:column;bottom:22%;right:6vw;gap:10px}
+ #lift button{background:var(--glass);width:49px;height:49px;border-radius:50%;font-size:26px;touch-action:none}
+ #guide{display:none}
+}
+@media(max-width:680px){
+ :root{--pad:16px}#tools{gap:5px}#tools button,#tools #light{width:35px;height:35px;padding:0}#light span,#fs{display:none}
+ #brand{font-size:16px;gap:6px;letter-spacing:0}#brand svg{width:29px;height:29px}
+ #tools svg{width:17px;height:17px}
+ h1{font-size:17vw;margin-top:12px}
+ .era{font-size:15px}#start{padding-left:6.5vw;align-items:flex-end;padding-bottom:19vh;background:linear-gradient(#061a2352,transparent 21%,#0c2328ab 76%,#071b22dd)}
+ #start p{font-size:16px;margin-bottom:33px}#enter{height:47px;padding:0 16px;gap:13px}#auto{font-size:14px;gap:7px}#auto svg{width:27px}
+ .actions{gap:22px}.fineprint{font-size:10px;left:6.5vw}
+ #nav button{padding:6px 13px;flex-direction:column;gap:4px;font-size:12px}
+ #station{font-size:19px;top:calc(4vh + 50px)}
+ #tourbar{width:calc(100vw - 32px);gap:9px;justify-content:space-between;padding:9px 12px}
+ #tourbar input{flex:1;min-width:42px}#caption{bottom:19vh}#caption small{font-size:11px}
+ #clock{font-size:12px}#tourbar button{font-size:12px}
+ #maplayout{display:block}#diagram{width:min(100%,33vh);margin:0 auto 9px}
+ dialog{padding:22px 19px}dialog h2{font-size:25px;margin-bottom:12px}.close{top:13px;right:11px}
+ #places{gap:1px}#places button{font-size:13px;padding:8px 7px}
+ #help dl{font-size:13px;gap:10px 16px}
+}
+@media(max-height:520px){
+ h1{font-size:14vh;margin:4px 0}#start p{margin:4px 0 21px;font-size:16px}
+ .fineprint,#guide,#station{display:none}#start section{margin-top:12vh}
+ #enter{height:42px}#hud{bottom:12px}#caption{bottom:28vh}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+ .era{font-size:clamp(11px,1.01vw,17px)}
+ @media(max-width:500px){#start p{letter-spacing:.08em;font-size:14px}#brand{gap:5px;letter-spacing:.04em;font-size:13px}#tools{gap:5px}}
+ @media(max-width:366px){#brand{font-size:12px}#tools{gap:3px}#tools button{width:31px;height:31px}#brand svg{width:23px;height:23px}}
+@font-face{font-family:Brush;src:url(data:font/ttf;base64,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) format("truetype");font-display:swap;unicode-range:U+7910,U+5EE3,U+6771}</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ic-brand" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20"/><path d="M6 26 15 16l5 5 6-10 11 15H6m6 4h20m-15 4h10"/><circle cx="14.5" cy="11.5" r="2" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ic-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></symbol>
+ <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3"/></symbol>
+ <symbol id="ic-next" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7zm14 0v14"/></symbol>
+ <symbol id="ic-map" viewBox="0 0 24 24"><path d="M3 5l6-3 7 3 5-2v16l-5 3-7-3-6 2zm6-3v17m7-14v17"/></symbol>
+ <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1.2.6-1.5 1.2-1.5 2.4m0 3v.3"/></symbol>
+ <symbol id="ic-fs" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="ic-day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+ <symbol id="ic-dusk" viewBox="0 0 24 24"><path d="M2 17h20m-16 4h12M6 14a6 6 0 0 1 12 0M12 3v2M3 8l2 2M21 8l-2 2"/></symbol>
+ <symbol id="ic-night" viewBox="0 0 24 24"><path d="M20.5 15A9 9 0 0 1 9 3.6 8.9 8.9 0 1 0 20.5 15Z"/></symbol>
+ <symbol id="ic-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 3-4 5-1 3 5 4 1M13 8l-2 7 4 3 1 4M5 21l4-2 2-4"/></symbol>
+ <symbol id="ic-fly" viewBox="0 0 24 24"><path d="M3 13 21 3l-6 18-4-7zM11 14 21 3"/></symbol>
+ <symbol id="ic-audio" viewBox="0 0 24 24"><path d="M10 18V6l10-3v12M10 9l10-3"/><ellipse cx="7" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="15" rx="3" ry="2.4"/></symbol>
+ <symbol id="ic-muted" viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-5H4zm13 1 5 5m0-5-5 5"/></symbol>
+ <symbol id="ic-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+ <symbol id="ic-show" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+<canvas id="world" tabindex="0" aria-label="三维校园，可拖动转向"></canvas><div id="shade"></div><div id="black"></div>
+<div id="start"><section>
+ <div class="era">1877 <span></span> 潮汕校园</div>
+ <h1>山海金中</h1>
+ <p>汕头市金山中学 · 礐石校区</p>
+ <div class="actions"><button id="enter">走进校园<svg><use href="#ic-arrow"/></svg></button><button id="auto"><svg><use href="#ic-play"/></svg>自动漫游 <small>01:24</small></button></div>
+ </section><div class="fineprint">广东 · 汕头 <i></i> 三维艺术重构 · 非官方网站</div>
+</div>
+<header><button id="brand" title="回到封面"><svg><use href="#ic-brand"/></svg>汕头市金山中学</button>
+ <div id="tools"><button id="light" title="切换光线 L"></button><button id="sound" title="开启配乐" aria-label="开启配乐"><svg><use href="#ic-muted"/></svg></button><button id="info" aria-label="操作说明" title="操作说明"><svg><use href="#ic-help"/></svg></button><button id="fs" title="全屏" aria-label="全屏"><svg><use href="#ic-fs"/></svg></button></div>
+</header>
+<div id="station" hidden></div>
+<div id="hud" hidden>
+ <div id="guide"></div>
+ <nav id="nav"><button id="location"><svg><use href="#ic-map"/></svg>校园地图</button><button id="fly"></button><button id="sweep"><svg><use href="#ic-play"/></svg>自动漫游</button><button id="photo" title="保存无界面的校园照片"><svg><use href="#ic-camera"/></svg>拍照</button></nav>
+</div>
+<div id="joystick" hidden><div id="stick"></div></div><div id="lift" hidden><button data-key="KeyE" aria-label="上升">↑</button><button data-key="KeyQ" aria-label="下降">↓</button></div>
+<div id="caption" hidden></div>
+<div id="tourbar" hidden><button id="pause" aria-label="暂停"></button><input type="range" id="progress" step=".1" min="0" max="84" value="0" aria-label="漫游进度"><span id="clock"></span><button id="next" title="下个镜头" aria-label="下个镜头"><svg><use href="#ic-next"/></svg></button><button id="takeover">自由探索</button></div>
+<button id="show" hidden aria-label="显示菜单"><svg><use href="#ic-show"/></svg></button>
+<dialog id="map"><button class="close" aria-label="关闭地图"><svg><use href="#ic-close"/></svg></button>
+ <h2>校园地图</h2><div id="maplayout"><canvas id="diagram" width="864" height="750" aria-label="校园示意图"></canvas><div id="places"></div></div><p>选择编号即可前往。金色箭头表示你的位置和朝向。此图仅供漫游使用。</p>
+</dialog>
+<dialog id="help"><button class="close" aria-label="关闭说明"><svg><use href="#ic-close"/></svg></button>
+<h2>漫游指南</h2>
+<dl>
+ <dt>环顾四周</dt><dd>按住鼠标或在触屏上拖动</dd>
+ <dt>行走</dt><dd>W A S D 或方向键移动，按住 Shift 加快。触屏使用左侧摇杆。</dd>
+ <dt>飞行</dt><dd>按 F 起飞或落地。E 上升，Q 下降，滚轮沿视线移动。</dd>
+ <dt>换个地点</dt><dd>M 打开地图，R 回到起点，L 切换光线。</dd>
+ <dt>观影</dt><dd>空格暂停或继续，按 H 隐藏或显示界面。</dd>
+ <dt>回到封面</dt><dd>点击左上角校名。漫游时按 Esc 可退出导览。</dd>
+</dl>
+<p>本作参考公开照片与俯视资料创作。建筑尺度、位置及景观有艺术调整，仅供欣赏。</p>
+<p>漫游需要支持 WebGL 2 的浏览器。</p>
+</dialog>
+<div id="load"><b>山海金中</b><div id="message">正在打开礐石校区…</div><noscript>请在浏览器中启用 JavaScript。</noscript></div>
+<audio id="music" loop preload="none" src="data:audio/mpeg;base64,/*SCORE*/"></audio>
+<!--CODE-->
+</body><!--
+Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</html>

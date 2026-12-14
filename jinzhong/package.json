@@ -1,0 +1,21 @@
+{
+  "name": "jinzhong",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "mesh": "node build.cjs --mesh",
+    "film": "node film.cjs",
+    "check": "node check.cjs",
+    "portrait": "node film.cjs --portrait"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "description": "金中百年 · Chaozhou Jinshan Middle School | offline three-dimensional campus",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "jinshi",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "commonjs",
+  "private": true,
+  "description": "潮州市金山实验学校 · 青云金实",
+  "scripts": {
+    "build": "node build.cjs",
+    "mesh": "node build.cjs --mesh",
+    "film": "node film.cjs --film",
+    "portrait": "node film.cjs --film --portrait"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
